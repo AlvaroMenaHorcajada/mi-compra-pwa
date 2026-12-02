@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Mi compra</title>
+  <meta name="description" content="Lista de la compra sencilla: apunta productos, ajusta cantidades y táchalos al comprarlos.">
+
+  <!-- Color de la barra del navegador según el tema del sistema -->
+  <meta name="theme-color" content="#2e7d32" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#10150f" media="(prefers-color-scheme: dark)">
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mi compra">
+
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Mi compra</h1>
+    <p id="contador" class="contador" aria-live="polite">0 pendientes</p>
+  </header>
+
+  <main>
+    <form id="formulario" class="formulario" novalidate>
+      <div class="campo-nombre">
+        <label for="nombre" class="solo-lectores">Nombre del producto</label>
+        <input
+          id="nombre"
+          name="nombre"
+          type="text"
+          placeholder="¿Qué hay que comprar?"
+          autocomplete="off"
+          maxlength="80"
+          enterkeyhint="done"
+          required>
+      </div>
+
+      <div class="fila-formulario">
+        <div class="campo-cantidad">
+          <label for="cantidad" class="solo-lectores">Cantidad</label>
+          <span class="simbolo-cantidad" aria-hidden="true">×</span>
+          <input
+            id="cantidad"
+            name="cantidad"
+            type="number"
+            min="1"
+            max="999"
+            step="1"
+            inputmode="numeric"
+            value="1"
+            required>
+        </div>
+        <button type="submit" class="boton-anadir">Añadir</button>
+      </div>
+
+      <p id="error" class="error" role="alert" hidden></p>
+    </form>
+
+    <ul id="lista" class="lista" aria-label="Productos de la compra"></ul>
+
+    <p id="lista-vacia" class="lista-vacia" hidden>
+      Tu lista está vacía. Añade el primer producto.
+    </p>
+  </main>
+
+  <footer class="pie">
+    <button id="borrar-comprados" type="button" class="boton-secundario" disabled>
+      Borrar comprados
+    </button>
+  </footer>
+
+  <noscript>
+    <p class="aviso">Esta aplicación necesita JavaScript para funcionar.</p>
+  </noscript>
+</body>
+</html>

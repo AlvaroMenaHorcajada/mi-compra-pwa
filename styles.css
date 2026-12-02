@@ -1,0 +1,362 @@
+/* ============================================================
+   Mi compra · estilos
+   Los colores y las medidas están en variables para que sea
+   fácil cambiar la apariencia sin tocar el resto del CSS.
+   ============================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Colores del modo claro */
+  --fondo: #f3f6f2;
+  --superficie: #ffffff;
+  --superficie-hover: #eef3ec;
+  --texto: #1b231b;
+  --texto-suave: #5b675b;
+  --borde: #d5ded3;
+  --primario: #2e7d32;
+  --primario-hover: #246427;
+  --primario-texto: #ffffff;
+  --peligro: #b3261e;
+  --peligro-suave: #fbe9e7;
+  --sombra: 0 1px 2px rgba(27, 35, 27, 0.08);
+
+  /* Medidas */
+  --radio: 12px;
+  --toque: 48px;
+  --ancho: 32rem;
+}
+
+/* Modo oscuro: solo cambiamos los colores */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #10150f;
+    --superficie: #1b231a;
+    --superficie-hover: #243020;
+    --texto: #e7efe4;
+    --texto-suave: #a3b0a0;
+    --borde: #33402f;
+    --primario: #2e7d32;
+    --primario-hover: #379a3c;
+    --primario-texto: #ffffff;
+    --peligro: #ff8a80;
+    --peligro-suave: #3a1f1c;
+    --sombra: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* El atributo hidden debe ganar siempre, incluso en elementos flex */
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--fondo);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  width: 100%;
+  max-width: var(--ancho);
+  min-height: 100dvh;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+/* ---------- Cabecera y contador ---------- */
+
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.cabecera h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 6vw, 2rem);
+  line-height: 1.2;
+}
+
+.contador {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ---------- Formulario ---------- */
+
+.formulario {
+  display: grid;
+  gap: 8px;
+}
+
+.fila-formulario {
+  display: flex;
+  gap: 8px;
+}
+
+.campo-cantidad {
+  position: relative;
+  flex: 0 0 6.5rem;
+}
+
+.simbolo-cantidad {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: var(--texto-suave);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.campo-cantidad input {
+  padding-left: 32px;
+  padding-right: 6px;
+}
+
+input {
+  font: inherit;
+  width: 100%;
+  min-height: var(--toque);
+  padding: 10px 14px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: var(--sombra);
+}
+
+input::placeholder {
+  color: var(--texto-suave);
+  opacity: 1;
+}
+
+input:focus-visible {
+  outline: 3px solid var(--primario);
+  outline-offset: 1px;
+  border-color: var(--primario);
+}
+
+input[aria-invalid="true"] {
+  border-color: var(--peligro);
+}
+
+button {
+  font: inherit;
+  min-height: var(--toque);
+  border-radius: var(--radio);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--primario);
+  outline-offset: 2px;
+}
+
+.boton-anadir {
+  flex: 1;
+  padding: 10px 20px;
+  border: none;
+  background: var(--primario);
+  color: var(--primario-texto);
+  font-weight: 600;
+  box-shadow: var(--sombra);
+  transition: background-color 0.15s ease;
+}
+
+.boton-anadir:hover {
+  background: var(--primario-hover);
+}
+
+.boton-anadir:active {
+  transform: translateY(1px);
+}
+
+.error {
+  margin: 0;
+  color: var(--peligro);
+  font-size: 0.9rem;
+}
+
+/* ---------- Lista de productos ---------- */
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fila {
+  display: flex;
+  align-items: stretch;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  transition: opacity 0.15s ease;
+}
+
+.fila-titulo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px 8px 14px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.fila-titulo:hover {
+  background: var(--superficie-hover);
+}
+
+.fila-titulo:focus-visible {
+  outline-offset: -3px;
+}
+
+.nombre-producto {
+  overflow-wrap: anywhere;
+}
+
+.cantidad {
+  color: var(--texto-suave);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Producto ya comprado: tachado y más apagado */
+.comprado {
+  opacity: 0.75;
+}
+
+.comprado .fila-titulo {
+  color: var(--texto-suave);
+  text-decoration: line-through;
+}
+
+.borrar {
+  flex: 0 0 var(--toque);
+  width: var(--toque);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--texto-suave);
+}
+
+.borrar:hover {
+  color: var(--peligro);
+  background: var(--peligro-suave);
+}
+
+.borrar:focus-visible {
+  outline-offset: -3px;
+}
+
+/* ---------- Lista vacía y pie ---------- */
+
+.lista-vacia {
+  margin: 0;
+  padding: 32px 16px;
+  border: 1px dashed var(--borde);
+  border-radius: var(--radio);
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.pie {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.boton-secundario {
+  width: 100%;
+  padding: 10px 20px;
+  border: 1px solid var(--borde);
+  background: var(--superficie);
+  color: var(--texto);
+  font-weight: 600;
+  box-shadow: var(--sombra);
+}
+
+.boton-secundario:hover:not(:disabled) {
+  background: var(--superficie-hover);
+}
+
+.boton-secundario:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ---------- Utilidades ---------- */
+
+/* Texto solo para lectores de pantalla (etiquetas de los campos) */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.aviso {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
